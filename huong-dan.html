@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hướng dẫn cài đặt – Sổ vườn</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  body { padding-bottom: 30px; }
+  main { gap: 14px; }
+  ol { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 9px; }
+  li b { color: var(--leaf); }
+  pre { max-height: 180px; overflow: auto; background: #17301f; color: #d8f0d9; padding: 10px; border-radius: 10px; font-size: .72rem; white-space: pre-wrap; }
+  .step-no { display: inline-flex; width: 28px; height: 28px; border-radius: 50%; background: var(--soil); color: #fff; align-items: center; justify-content: center; font-weight: 700; margin-right: 6px; }
+</style>
+</head>
+<body>
+<header class="top"><div class="brand"><span class="logo">📖</span><div><h1>Hướng dẫn cài đặt</h1><p class="sub">Làm một lần, khoảng 10–15 phút</p></div></div><a class="chip" href="./">← Về Sổ vườn</a></header>
+<main>
+  <section class="card">
+    <h2><span class="step-no">1</span>Cài Sổ vườn lên màn hình chính</h2>
+    <ol>
+      <li>Mở đường dẫn Sổ vườn bằng <b>Chrome</b> trên điện thoại.</li>
+      <li>Bấm <b>⋮</b> (góc trên bên phải) → <b>Thêm vào màn hình chính</b> (hoặc <b>Cài đặt ứng dụng</b>) → <b>Cài đặt</b>.</li>
+      <li>Từ đây mở Sổ vườn bằng biểu tượng trên màn hình như ứng dụng bình thường. Không có sóng vẫn mở và ghi được.</li>
+    </ol>
+    <p class="note ok">Chỉ cần bước 1 là đã dùng được. Bước 2–4 để có bản sao trên Google Sheets, ảnh lên Drive và nhắc việc qua Lịch Google.</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="step-no">2</span>Tạo sổ Google Sheets và mã đồng bộ</h2>
+    <p class="note pend">Nên làm bước này trên <b>máy tính</b> cho dễ thao tác. Đăng nhập đúng tài khoản Google của anh.</p>
+    <ol>
+      <li>Mở <b>sheets.new</b> để tạo bảng tính mới. Đặt tên: <b>Sổ vườn</b>.</li>
+      <li>Trên thanh menu chọn <b>Tiện ích mở rộng</b> → <b>Apps Script</b>.</li>
+      <li>Xóa hết mã có sẵn trong khung soạn thảo. Bấm nút <b>Sao chép mã</b> bên dưới rồi dán vào. Bấm biểu tượng <b>💾 Lưu</b>.</li>
+      <li>Ở thanh phía trên, chọn hàm <b>caiDat</b> rồi bấm <b>▶ Chạy</b>.</li>
+      <li>Google hỏi quyền: chọn tài khoản của anh → nếu hiện "Google chưa xác minh ứng dụng này" thì bấm <b>Nâng cao</b> → <b>Đi tới … (không an toàn)</b> → <b>Cho phép</b>.<br><span class="hint">Lý do có cảnh báo: đây là mã riêng của anh, chưa gửi Google kiểm duyệt. Mã chỉ chạy trong tài khoản của anh, dùng 3 quyền: ghi bảng tính này, lưu ảnh vào một thư mục Drive, tạo sự kiện nhắc trong Lịch.</span></li>
+      <li>Bấm <b>Triển khai</b> (góc trên bên phải) → <b>Tùy chọn triển khai mới</b> → bấm bánh răng ⚙ chọn <b>Ứng dụng web</b>.<br>
+        • Thực thi dưới dạng: <b>Tôi</b><br>
+        • Người có quyền truy cập: <b>Bất kỳ ai</b><br>
+        → <b>Triển khai</b> → bấm <b>Sao chép</b> ở ô <b>URL ứng dụng web</b>.
+        <br><span class="hint">"Bất kỳ ai" là để điện thoại gửi được dữ liệu mà không phải đăng nhập lại. Người lạ không ghi được vì mỗi lần gửi phải kèm khóa kết nối của anh.</span></li>
+      <li>Quay lại bảng tính: trang <b>Cài đặt</b> đã được tạo, <b>ô B2</b> là <b>khóa kết nối</b> (8 ký tự).</li>
+    </ol>
+    <div class="row"><button class="btn primary" type="button" id="saoChep">📋 Sao chép mã</button><span class="hint" id="kq"></span></div>
+    <pre id="ma">Đang tải mã…</pre>
+  </section>
+
+  <section class="card">
+    <h2><span class="step-no">3</span>Nối Sổ vườn với Google Sheets</h2>
+    <ol>
+      <li>Mở Sổ vườn → phần <b>📊 Sổ</b> → <b>Cài đặt kết nối</b>.</li>
+      <li>Dán <b>URL ứng dụng web</b> và gõ <b>khóa kết nối</b>.</li>
+      <li>Bấm <b>Lưu và kiểm tra</b>. Thấy "Kết nối thành công" là xong: toàn bộ dữ liệu (kể cả dữ liệu chuyển từ sổ cũ) sẽ được gửi lên, các việc cần nhắc vào Lịch Google.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2><span class="step-no">4</span>Nói khi không có sóng</h2>
+    <ol>
+      <li>Mở ứng dụng <b>Gboard</b> (hoặc Cài đặt → Hệ thống → Bàn phím → Gboard).</li>
+      <li><b>Nhập liệu bằng giọng nói</b> → <b>Nhận dạng lời nói ngoại tuyến</b> → tải <b>Tiếng Việt</b>.</li>
+      <li>Trong Sổ vườn, chạm vào ô ghi chú rồi bấm micro trên bàn phím để nói. Có sóng thì có thể bấm nút 🎤 cam ngay cạnh ô.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>Khi cần</h2>
+    <ol>
+      <li><b>Đổi điện thoại:</b> cài Sổ vườn trên máy mới, nhập lại URL và khóa, rồi bấm <b>☁️ Tải lại từ Google Sheets</b> ở phần Sổ.</li>
+      <li><b>Sao lưu thêm:</b> mỗi tháng bấm <b>⬇️ Tải tệp sao lưu</b>, cất tệp vào Drive hoặc Zalo của anh.</li>
+      <li><b>Không sửa tay</b> các trang dữ liệu trong bảng tính: lần đồng bộ sau sẽ ghi đè. Muốn sửa thì sửa trong ứng dụng.</li>
+    </ol>
+  </section>
+</main>
+<script>
+fetch('apps-script/Code.gs').then((r) => r.text()).then((t) => { document.getElementById('ma').textContent = t; window._ma = t; })
+  .catch(() => { document.getElementById('ma').textContent = 'Không tải được mã (cần có mạng).'; });
+document.getElementById('saoChep').onclick = async () => {
+  const kq = document.getElementById('kq');
+  try { await navigator.clipboard.writeText(window._ma || ''); kq.textContent = 'Đã sao chép. Dán vào Apps Script.'; }
+  catch { const r = document.createRange(); r.selectNodeContents(document.getElementById('ma')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); kq.textContent = 'Đã chọn sẵn mã, anh bấm giữ và chọn Sao chép.'; }
+};
+</script>
+</body>
+</html>

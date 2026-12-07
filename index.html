@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#15803d">
+<title>Sổ vườn</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">🌱</span>
+    <div>
+      <h1>Sổ vườn</h1>
+      <p id="today" class="sub"></p>
+    </div>
+  </div>
+  <button id="syncChip" class="chip" type="button">…</button>
+</header>
+
+<main id="main" tabindex="-1"></main>
+
+<nav class="bottom" aria-label="Các phần chính">
+  <button data-tab="ghi" type="button"><span aria-hidden="true">📒</span>Nhật ký</button>
+  <button data-tab="cay" type="button"><span aria-hidden="true">🌳</span>Cây</button>
+  <button data-tab="nhac" type="button"><span aria-hidden="true">⏰</span>Nhắc<b id="nhacBadge" class="badge" hidden></b></button>
+  <button data-tab="so" type="button"><span aria-hidden="true">📊</span>Sổ</button>
+</nav>
+
+<div id="sheet" class="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet-head">
+    <button id="sheetClose" class="btn ghost" type="button" aria-label="Đóng">✕</button>
+    <h2 id="sheetTitle"></h2>
+  </div>
+  <div id="sheetBody" class="sheet-body"></div>
+  <div id="sheetFoot" class="sheet-foot"></div>
+</div>
+
+<div id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="seed.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
