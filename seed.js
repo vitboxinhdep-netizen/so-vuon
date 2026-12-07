@@ -1,5 +1,5 @@
 /* Dữ liệu chuyển từ sổ cũ (Google Sheets "So-vuon-mac-ca-200-cay", đọc ngày 07/12/2026).
-   Ứng dụng nạp một lần ở lần mở đầu tiên. Mã cố định nên nạp lại cũng không bị trùng. */
+   Ứng dụng nạp một lần (cây C001 cũ nay mang mã MC001) ở lần mở đầu tiên. Mã cố định nên nạp lại cũng không bị trùng. */
 window.SO_CU = {
   // Ngày, Cây trồng, Công việc, Phạm vi, Vật tư, Thời tiết, Số công, CP vật tư, CP nhân công, Tổng, Ghi chú
   nhatky: [

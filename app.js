@@ -137,10 +137,10 @@ async function xoaBanGhi(b) {
 
 /* ====================== Cài đặt ====================== */
 const VUON_MAC_DINH = [
-  { id: 'macca', ten: 'Mắc ca', bieuTuong: '🌰', theoDoiCay: true, soCay: 200, tienTo: 'C', namTrong: 2018 },
-  { id: 'saurieng', ten: 'Sầu riêng', bieuTuong: '🍈', theoDoiCay: true, soCay: 17, tienTo: 'SR', namTrong: null },
-  { id: 'tieu', ten: 'Tiêu', bieuTuong: '🌶️', theoDoiCay: true, soCay: 0, tienTo: 'T', namTrong: null },
-  { id: 'caphe', ten: 'Cà phê', bieuTuong: '☕', theoDoiCay: false, soCay: 0, tienTo: 'CP', namTrong: null },
+  { id: 'macca', ten: 'Mắc ca', bieuTuong: '🌰', theoDoiCay: true, soCay: 200, tienTo: 'MC', soChuSo: 3, namTrong: 2018 },
+  { id: 'saurieng', ten: 'Sầu riêng', bieuTuong: '🍈', theoDoiCay: true, soCay: 17, tienTo: 'SR', soChuSo: 3, namTrong: null },
+  { id: 'tieu', ten: 'Tiêu', bieuTuong: '🌶️', theoDoiCay: true, soCay: 80, tienTo: 'T', soChuSo: 2, namTrong: null },
+  { id: 'caphe', ten: 'Cà phê', bieuTuong: '☕', theoDoiCay: false, soCay: 0, tienTo: 'CP', soChuSo: 2, namTrong: null },
 ];
 const VUON_CHUNG = { id: 'chung', ten: 'Chung', bieuTuong: '🏡', theoDoiCay: false };
 
@@ -184,7 +184,7 @@ async function napCaiDat() {
 const luuCaiDat = () => DB.ghi('kv', CD, 'caiDat');
 const vuon = (id) => CD.vuon.find((v) => v.id === id) || (id === 'chung' ? VUON_CHUNG : { id, ten: id, bieuTuong: '🌿' });
 const vuonCoCay = () => CD.vuon.filter((v) => v.theoDoiCay);
-const maCay = (v, n) => { v = typeof v === 'string' ? vuon(v) : v; return (v.tienTo || '') + pad(n, (v.soCay || 0) >= 100 ? 3 : 2); };
+const maCay = (v, n) => { v = typeof v === 'string' ? vuon(v) : v; return (v.tienTo || '') + pad(n, v.soChuSo || ((v.soCay || 0) >= 100 ? 3 : 2)); };
 const doiTuongCua = (vid) => (CD.doiTuong[vid] || [{ ten: 'Khác', nguong: 10 }]);
 const nguongCua = (vid, ten) => (doiTuongCua(vid).find((d) => d.ten === ten)?.nguong ?? 10);
 
@@ -895,6 +895,7 @@ function veSo() {
         <div class="field"><label>Mã bắt đầu bằng</label><input data-k="tienTo" value="${esc(v.tienTo || '')}" ${v.theoDoiCay ? '' : 'disabled'}></div>
         <div class="field"><label>Năm trồng chung</label><input inputmode="numeric" data-k="namTrong" value="${v.namTrong || ''}"></div>
       </div>`).join('')}
+      <p class="hint">Trồng thêm cây: anh tăng "số cây" ở trên, các cây mới nối tiếp mã (ví dụ sầu riêng trồng thêm 130 cây thì đổi 17 thành 147: SR018 đến SR147).</p>
       <button class="btn" type="button" id="luuVuon">Lưu thông tin vườn</button>
     </section>
 
@@ -944,7 +945,7 @@ function veSo() {
     for (const box of $$('[data-vuon]')) {
       const v = CD.vuon.find((x) => x.id === box.dataset.vuon);
       const so = parseInt($('[data-k="soCay"]', box).value, 10);
-      if (v.theoDoiCay) { v.soCay = so > 0 ? so : 0; v.tienTo = $('[data-k="tienTo"]', box).value.trim().toUpperCase() || v.tienTo; }
+      if (v.theoDoiCay) { v.soCay = so > 0 ? so : 0; v.tienTo = $('[data-k="tienTo"]', box).value.trim().toUpperCase() || v.tienTo; if (v.soCay >= 100 && (v.soChuSo || 2) < 3) v.soChuSo = 3; }
       v.namTrong = parseInt($('[data-k="namTrong"]', box).value, 10) || null;
     }
     await luuCaiDat(); bao('Đã lưu thông tin vườn.');
